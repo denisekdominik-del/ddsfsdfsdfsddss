@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #06070d;
+  color: #e2e8f0;
+}
+
+body {
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* Glass card baseline */
+@layer components {
+  .glass {
+    @apply backdrop-blur-xl bg-white/[0.04] border border-white/10 rounded-3xl shadow-glass;
+  }
+  .glass-hover {
+    @apply transition-all duration-300 hover:bg-white/[0.07] hover:border-white/20 hover:shadow-glow hover:-translate-y-0.5;
+  }
+  .glass-bar {
+    @apply backdrop-blur-2xl bg-black/30 border-b border-white/10;
+  }
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 0%,
+      rgba(255, 255, 255, 0.1) 50%,
+      rgba(255, 255, 255, 0.04) 100%
+    );
+    background-size: 1400px 100%;
+    @apply animate-shimmer rounded-md;
+  }
+  .grade-pill {
+    @apply inline-flex items-center justify-center font-bold rounded-2xl px-4 py-2 text-2xl;
+  }
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Recharts axis tweak */
+.recharts-cartesian-axis-tick-value {
+  fill: #94a3b8 !important;
+  font-size: 11px;
+}
+.recharts-tooltip-wrapper {
+  outline: none;
+}
